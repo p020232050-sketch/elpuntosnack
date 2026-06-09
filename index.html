@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>El Punto Snack | Menú de Alta Calidad | Delivery 6pm-11pm</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', 'Inter', sans-serif; background: #0a0a0a; color: #fff; scroll-behavior: smooth; position: relative; min-height: 100vh; }
+        
+        /* Fondo llamativo con gradiente vibrante */
+        .fondo-vibrante {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #FF1493 0%, #FF4500 25%, #FFD700 50%, #FF6347 75%, #FF1493 100%);
+            background-size: 300% 300%;
+            animation: gradientWave 8s ease infinite;
+        }
+        @keyframes gradientWave { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        /* Partículas flotantes coloridas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,215,0,0.6), rgba(255,99,71,0.3));
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+            50% { transform: translateY(-60px) translateX(40px); opacity: 0.9; }
+        }
+        
+        .wave-bg { position: fixed; bottom: 0; left: 0; width: 100%; height: 300px; z-index: -1; opacity: 0.5; pointer-events: none; }
+        .wave-bg svg { width: 100%; height: 100%; }
+        
+        /* Header con efecto glass vibrante */
+        .hero {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            color: white;
+            padding: 1.5rem 2rem 4rem 2rem;
+            border-radius: 0 0 3rem 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #FFD700;
+        }
+        
+        /* ===== TÍTULO ÉPICO CON LETRA SUPER LLAMATIVA ===== */
+        .logo {
+            text-align: center;
+            position: relative;
+        }
+        .logo h2 {
+            font-family: 'Bebas Neue', 'Rubik', 'Montserrat', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            letter-spacing: 8px;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF1493, #FF4500, #FFD700);
+            background-size: 300% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 
+                0 0 10px rgba(255,215,0,0.8),
+                0 0 20px rgba(255,69,0,0.6),
+                0 0 30px rgba(255,20,147,0.4),
+                4px 4px 0px rgba(0,0,0,0.3),
+                8px 8px 0px rgba(0,0,0,0.2);
+            animation: titleGlow 1.5s ease-in-out infinite alternate, titleShine 3s linear infinite;
+            display: inline-block;
+            transition: all 0.3s;
+            position: relative;
+        }
+        @keyframes titleGlow {
+            0% { 
+                text-shadow: 0 0 10px rgba(255,215,0,0.6), 0 0 20px rgba(255,69,0,0.4), 4px 4px 0px rgba(0,0,0,0.3);
+                letter-spacing: 8px;
+            }
+            100% { 
+                text-shadow: 0 0 25px rgba(255,215,0,1), 0 0 40px rgba(255,69,0,0.8), 0 0 50px rgba(255,20,147,0.5), 6px 6px 0px rgba(0,0,0,0.4);
+                letter-spacing: 10px;
+            }
+        }
+        @keyframes titleShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        .logo h2:hover {
+            transform: scale(1.05) translateY(-5px);
+            letter-spacing: 12px;
+            cursor: pointer;
+        }
+        
+        /* Decoración alrededor del título */
+        .logo h2::before,
+        .logo h2::after {
+            content: "⚡";
+            font-size: 3rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #FFD700;
+            text-shadow: 0 0 10px #FFA500;
+            opacity: 0.8;
+            display: inline-block;
+            animation: sparkle 1s ease-in-out infinite alternate;
+        }
+        .logo h2::before {
+            content: "⚡";
+            margin-right: 15px;
+        }
+        .logo h2::after {
+            content: "⚡";
+            margin-left: 15px;
+        }
+        @keyframes sparkle {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 20px #FFD700; }
+        }
+        
+        .logo span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFE0B5;
+            display: block;
+            letter-spacing: 3px;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 0.3rem 2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid #FFD700;
+            margin-top: 0.5rem;
+            animation: subtitlePulse 2s ease-in-out infinite alternate;
+        }
+        @keyframes subtitlePulse {
+            0% { border-color: #FFD700; color: #FFE0B5; }
+            100% { border-color: #FF4500; color: #FFF; }
+        }
+        
+        .delivery-badge {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #FFD700;
+            transition: 0.2s;
+            color: #FFD700;
+        }
+        .delivery-badge:hover { transform: scale(1.02); background: #FF4500; color: white; border-color: white; }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-content p { margin-top: 0.8rem; opacity: 0.95; font-size: 1.1rem; color: #FFE0B5; }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 3rem; position: relative; z-index: 2; }
+        
+        /* Panel de pedido vibrante */
+        .order-panel {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+            margin: 2rem 0 2rem 0;
+            overflow: hidden;
+            border: 2px solid #FFD700;
+            transition: 0.3s;
+        }
+        .order-header { background: linear-gradient(95deg, #FF4500, #FF1493); padding: 1rem 1.8rem; color: white; font-weight: 800; font-size: 1.4rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        .order-body { display: flex; flex-wrap: wrap; gap: 1.8rem; padding: 1.5rem; }
+        .cart-section { flex: 1; background: rgba(0, 0, 0, 0.6); border-radius: 1.5rem; padding: 1rem; border: 1px solid #FFA500; }
+        .cart-section h4 { color: #FFD700; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #FFA500; padding: 0.7rem 0; flex-wrap: wrap; color: white; }
+        .btn-qty { background: #FF4500; border: none; width: 28px; height: 28px; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.1s; color: white; }
+        .btn-qty:hover { background: #FFD700; color: black; transform: scale(1.05); }
+        .total-final { font-size: 1.3rem; font-weight: 800; margin: 1rem 0; border-top: 2px dashed #FFA500; padding-top: 0.8rem; color: #FFD700; }
+        .payment-option { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.5); padding: 8px 14px; border-radius: 50px; margin: 8px 0; border: 1px solid #FFA500; cursor: pointer; transition: 0.2s; color: white; }
+        .payment-option:hover { background: #FF4500; transform: translateX(5px); border-color: #FFD700; }
+        .btn-order { background: #25D366; width: 100%; padding: 14px; border-radius: 60px; font-weight: 800; border: none; color: white; font-size: 1rem; cursor: pointer; transition: 0.2s; }
+        .btn-order:hover { background: #128C7E; transform: scale(1.02); box-shadow: 0 5px 15px rgba(37,211,102,0.4); }
+        
+        /* Tracker vibrante */
+        .tracker-section {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border: 2px solid #FFD700;
+        }
+        .tracker-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 2px solid #FFA500; padding-bottom: 0.8rem; }
+        .tracker-title { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; color: #FFD700; }
+        .tracker-id-box { background: #FF4500; color: #FFD700; padding: 0.4rem 1rem; border-radius: 50px; font-family: monospace; font-weight: 700; }
+        .tracker-map { background: rgba(0, 0, 0, 0.5); border-radius: 1.5rem; padding: 1.2rem; margin: 1rem 0; border: 1px solid #FFA500; }
+        .route-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+        .tracker-point { flex: 1; text-align: center; min-width: 70px; }
+        .point-icon { width: 55px; height: 55px; background: #FF4500; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 1.5rem; color: white; transition: all 0.3s; border: 2px solid #FFD700; }
+        .tracker-point.active .point-icon { background: #FFD700; color: #FF4500; box-shadow: 0 0 0 4px rgba(255,215,0,0.5); transform: scale(1.05); }
+        .tracker-point.completed .point-icon { background: #4caf50; color: white; border-color: #FFD700; }
+        .connector-line { flex: 0.5; height: 4px; background: #FFA500; border-radius: 4px; min-width: 20px; }
+        .connector-line.fill { background: #FFD700; }
+        .tracker-animation { margin-top: 1rem; background: rgba(0, 0, 0, 0.5); border-radius: 1rem; padding: 0.8rem; display: flex; align-items: center; gap: 12px; justify-content: center; border: 1px solid #FFA500; }
+        .moving-truck { font-size: 1.5rem; animation: truckMove 2s infinite ease-in-out; color: #FFD700; }
+        @keyframes truckMove { 0% { transform: translateX(0px); } 50% { transform: translateX(8px); } 100% { transform: translateX(0px); } }
+        .tracker-message { font-weight: 500; color: #FFD700; }
+        .btn-reset-track { background: #FF4500; border: none; padding: 6px 18px; border-radius: 40px; font-weight: 600; cursor: pointer; color: white; transition: 0.2s; }
+        .btn-reset-track:hover { background: #FFD700; color: black; transform: scale(1.02); }
+        
+        /* Menú - Tarjetas vibrantes */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .product-card {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            border: 2px solid #FFA500;
+        }
+        .product-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 25px 40px rgba(255,69,0,0.5); border-color: #FFD700; background: rgba(0,0,0,0.9); }
+        .card-img { width: 100%; height: 220px; overflow: hidden; background: #fff2e9; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .product-card:hover .card-img img { transform: scale(1.08); }
+        .card-info { padding: 1rem 1.2rem 1.2rem; }
+        .product-name { font-weight: 800; font-size: 1.2rem; color: #FFD700; }
+        .price-row { display: flex; gap: 12px; margin: 8px 0; }
+        .price-badge { background: linear-gradient(135deg, #FF4500, #FF1493); padding: 5px 14px; border-radius: 30px; font-weight: 700; font-size: 0.9rem; color: white; }
+        .btn-select { background: linear-gradient(95deg, #FF4500, #FF1493); width: 100%; border: none; border-radius: 60px; padding: 10px; color: white; font-weight: 700; margin-top: 10px; cursor: pointer; transition: 0.2s; }
+        .btn-select:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(255,69,0,0.5); }
+        
+        .section-title { font-size: 2rem; font-weight: 800; margin: 0 0 1.8rem 0; display: flex; align-items: center; gap: 12px; color: #FFD700; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-family: 'Montserrat', sans-serif; text-align: center; justify-content: center; }
+        
+        footer { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(12px); color: #FFD700; text-align: center; padding: 1.8rem; border-radius: 2rem 2rem 0 0; margin-top: 2rem; border-top: 2px solid #FF4500; }
+        
+        @media (max-width: 860px) { .order-body { flex-direction: column; } .hero-content h1 { font-size: 2rem; } .route-line { flex-direction: column; } .connector-line { width: 4px; height: 20px; } .logo h2 { font-size: 2.5rem; letter-spacing: 4px; } }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(12px); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: #1a1a1a; max-width: 480px; width: 90%; border-radius: 2rem; padding: 1.8rem; animation: fadeInUp 0.3s ease; border: 2px solid #FFD700; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .modal-header h3 { color: #FFD700; }
+        .close-modal { font-size: 1.8rem; cursor: pointer; background: none; border: none; color: white; }
+        .card-icons { display: flex; gap: 10px; margin-bottom: 1.5rem; justify-content: center; }
+        .card-icons i { font-size: 2rem; color: #FFD700; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { color: #FFD700; display: block; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #FFA500; border-radius: 1rem; font-size: 1rem; outline: none; background: #2a2a2a; color: white; }
+        .row-2 { display: flex; gap: 1rem; }
+        .btn-pay { background: linear-gradient(95deg, #FF4500, #FF1493); width: 100%; padding: 14px; border-radius: 60px; font-weight: 800; border: none; color: white; font-size: 1.1rem; margin-top: 1rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="fondo-vibrante"></div>
+    <div class="particles" id="particles"></div>
+    <div class="wave-bg"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z" fill="rgba(255,215,0,0.2)"></path></svg></div>
+
+    <script>
+        // Generar partículas flotantes coloridas
+        for (let i = 0; i < 60; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 8 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = Math.random() * 10 + 5 + 's';
+            document.getElementById('particles').appendChild(particle);
+        }
+    </script>
+
+    <div class="hero">
+        <div class="container" style="padding-bottom: 0;">
+            <div class="nav-brand">
+                <div class="logo">
+                    <h2>EL PUNTO SNACK</h2>
+                    <span>✨ El punto exacto de tu antojo ✨</span>
+                </div>
+                <div class="delivery-badge"><i class="fas fa-motorcycle"></i> Delivery 6pm-11pm | 388 106 0509</div>
+            </div>
+            <div class="hero-content">
+                <h1>🔥 ¡Sabor que explota en tu boca! 🔥</h1>
+                <p>Burritos, carne a la mexicana, postres y bebidas. Paga con tarjeta y sigue tu pedido en tiempo real.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title"><i class="fas fa-star-of-life"></i> 🔥 NUESTRO MENÚ DE ALTA CALIDAD 🔥 <i class="fas fa-star-of-life"></i></div>
+        <div id="menuGrid" class="menu-grid"></div>
+
+        <div class="order-panel">
+            <div class="order-header"><i class="fas fa-shopping-cart"></i> 🛒 TU PEDIDO PERSONALIZADO</div>
+            <div class="order-body">
+                <div class="cart-section">
+                    <h4><i class="fas fa-list-ul"></i> Productos agregados</h4>
+                    <div id="cartList"></div>
+                    <div class="total-final" id="totalPrice">Total: $0</div>
+                    <div class="payment-option"><input type="radio" name="payMethod" value="Tarjeta (Online)" checked> <i class="fas fa-credit-card"></i> Pagar con tarjeta</div>
+                    <div class="payment-option"><input type="radio" name="payMethod" value="Pagar al entregar"> <i class="fas fa-hand-holding-usd"></i> Pagar al recibir</div>
+                    <button id="sendOrderBtn" class="btn-order"><i class="fab fa-whatsapp"></i> 🚀 ENVIAR PEDIDO Y VER LOCALIZADOR</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tracker-section" id="trackerSection" style="display: none;">
+            <div class="tracker-header">
+                <div class="tracker-title"><i class="fas fa-map-marked-alt"></i> 📍 LOCALIZADOR DE PEDIDO</div>
+                <div class="tracker-id-box" id="trackerIdDisplay">PUNTO-XXXX</div>
+            </div>
+            <div class="tracker-map"><div class="route-line" id="trackerRoute"></div></div>
+            <div class="tracker-animation"><div class="moving-truck"><i class="fas fa-motorcycle"></i></div><div class="tracker-message" id="trackerMsg">Preparando seguimiento...</div></div>
+            <div style="text-align: center; margin-top: 0.5rem;"><button class="btn-reset-track" id="resetTrackerBtn" style="display:none;"><i class="fas fa-sync-alt"></i> Ver estado actual</button></div>
+        </div>
+    </div>
+
+    <footer><i class="fas fa-star-of-life"></i> EL PUNTO SNACK — Calidad, sabor y rapidez | 3881060509 <i class="fas fa-star-of-life"></i></footer>
+
+    <div id="paymentModal" class="modal"><div class="modal-content"><div class="modal-header"><h3><i class="fas fa-lock"></i> Pago seguro</h3><button class="close-modal" id="closeModalBtn">&times;</button></div>
+    <div class="card-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i></div>
+    <form id="cardPaymentForm"><div class="form-group"><label>Número de tarjeta</label><input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" maxlength="19"></div>
+    <div class="row-2"><div class="form-group" style="flex:1"><label>Fecha expiración</label><input type="text" id="expiry" placeholder="MM/AA" maxlength="5"></div>
+    <div class="form-group" style="flex:1"><label>CVV</label><input type="password" id="cvv" placeholder="123" maxlength="4"></div></div>
+    <div class="form-group"><label>Nombre del titular</label><input type="text" id="cardName" placeholder="Como aparece en la tarjeta"></div>
+    <button type="submit" class="btn-pay"><i class="fas fa-credit-card"></i> Pagar $<span id="modalTotal">0</span></button></form>
+    <div style="text-align:center; margin-top:1rem; font-size:0.7rem; color:#FFA500;"><i class="fas fa-shield-alt"></i> Entorno simulado - Solo demostración</div></div></div>
+
+    <script>
+        const imagenesProductos = {
+            1: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&h=400&fit=crop",
+            7: "https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600&h=400&fit=crop",
+            9: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&h=400&fit=crop",
+            10: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&h=400&fit=crop",
+            11: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&h=400&fit=crop",
+            12: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&h=400&fit=crop",
+            13: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&h=400&fit=crop",
+            14: "https://images.unsplash.com/photo-1572491232746-1d92c8294f1b?w=600&h=400&fit=crop",
+            15: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&h=400&fit=crop",
+            16: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&h=400&fit=crop"
+        };
+
+        const products = [
+            { id: 1, name: "Burritos", price: 85, fullLabel: "🌯 Burritos" },
+            { id: 7, name: "Carne a la mexicana", price: 50, fullLabel: "🥩 Carne a la mexicana" },
+            { id: 9, name: "Fresas con Crema", price: 60, fullLabel: "🍓 Fresas con Crema" },
+            { id: 10, name: "Pay de Limón", price: 55, fullLabel: "🥧 Pay de Limón" },
+            { id: 11, name: "Flan Napolitano", price: 45, fullLabel: "🍮 Flan Napolitano" },
+            { id: 12, name: "Brownie", price: 40, fullLabel: "🍫 Brownie con Nuez" },
+            { id: 13, name: "Café de Olla", price: 35, fullLabel: "☕ Café de Olla" },
+            { id: 14, name: "Especialidad de la casa", price: 40, fullLabel: "⭐ Especialidad de la casa" },
+            { id: 15, name: "Daiquiri de Fresa", price: 30, fullLabel: "🍓 Daiquiri de Fresa" },
+            { id: 16, name: "Chocolate", price: 45, fullLabel: "🍫 Chocolate" }
+        ];
+
+        let cart = [];
+        let trackingInterval = null;
+        let currentStep = 0;
+        let currentOrderId = "";
+
+        function renderCart() {
+            const container = document.getElementById('cartList');
+            const totalSpan = document.getElementById('totalPrice');
+            if (!container) return;
+            if (cart.length === 0) { container.innerHTML = '<div style="text-align:center; color:#FFA500;">🛒 No hay productos aún</div>'; totalSpan.innerText = "Total: $0"; return; }
+            let html = '', total = 0;
+            cart.forEach((item, idx) => {
+                total += item.product.price * item.quantity;
+                html += `<div class="cart-item"><div><strong>${item.product.fullLabel}</strong> x${item.quantity}<br><span style="font-size:0.7rem;">$${item.product.price} c/u</span></div>
+                <div><button class="btn-qty" data-idx="${idx}" data-delta="-1">-</button><span style="min-width:25px;display:inline-block;text-align:center;">${item.quantity}</span>
+                <button class="btn-qty" data-idx="${idx}" data-delta="1">+</button><button class="btn-qty" data-idx="${idx}" data-delta="del" style="background:#FF4500;">🗑️</button></div></div>`;
+            });
+            container.innerHTML = html;
+            totalSpan.innerText = `Total: $${total}`;
+            document.querySelectorAll('.btn-qty').forEach(btn => btn.addEventListener('click', (e) => {
+                const idx = parseInt(btn.dataset.idx), delta = btn.dataset.delta;
+                if (delta === 'del') cart.splice(idx, 1);
+                else { const newQty = cart[idx].quantity + parseInt(delta); if (newQty <= 0) cart.splice(idx, 1); else cart[idx].quantity = newQty; }
+                renderCart(); saveCart();
+            }));
+        }
+        
+        function saveCart() { localStorage.setItem('snackCart', JSON.stringify(cart)); }
+        function loadCart() { const saved = localStorage.getItem('snackCart'); if(saved) try{ cart = JSON.parse(saved); }catch(e){} renderCart(); }
+
+        function addToCart(product) {
+            const existingIndex = cart.findIndex(item => item.product.id === product.id);
+            if (existingIndex !== -1) cart[existingIndex].quantity += 1;
+            else cart.push({ product, quantity: 1 });
+            renderCart(); saveCart();
+            showToast(`✅ ${product.fullLabel} agregado al carrito`);
+        }
+        
+        function showToast(msg) { const t = document.createElement('div'); t.innerText = msg; t.style.position = 'fixed'; t.style.bottom = '80px'; t.style.right = '20px'; t.style.background = '#FF4500'; t.style.color = 'white'; t.style.padding = '10px 18px'; t.style.borderRadius = '50px'; t.style.zIndex = '999'; t.style.fontWeight = '600'; t.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)'; document.body.appendChild(t); setTimeout(() => t.remove(), 1500); }
+
+        function renderMenu() { 
+            const grid = document.getElementById('menuGrid'); 
+            if (!grid) return;
+            grid.innerHTML = ''; 
+            products.forEach(prod => { 
+                const imgUrl = imagenesProductos[prod.id] || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop";
+                const card = document.createElement('div'); 
+                card.className = 'product-card'; 
+                card.innerHTML = `
+                    <div class="card-img"><img src="${imgUrl}" alt="${prod.name}" loading="lazy"></div>
+                    <div class="card-info">
+                        <div class="product-name">${prod.fullLabel}</div>
+                        <div class="price-row"><span class="price-badge">💰 $${prod.price}</span></div>
+                        <button class="btn-select" data-prod='${JSON.stringify(prod)}'>➕ Agregar al carrito</button>
+                    </div>
+                `; 
+                grid.appendChild(card); 
+            }); 
+            document.querySelectorAll('.btn-select').forEach(btn => btn.addEventListener('click', () => { 
+                const prod = JSON.parse(btn.dataset.prod); 
+                addToCart(prod); 
+            })); 
+        }
+
+        function buildTrackerUI(step) {
+            const stepsList = [
+                { icon: "fas fa-receipt", label: "Recibido" },
+                { icon: "fas fa-utensils", label: "Preparación" },
+                { icon: "fas fa-motorcycle", label: "En camino" },
+                { icon: "fas fa-check-circle", label: "Entregado" }
+            ];
+            const routeDiv = document.getElementById('trackerRoute');
+            let html = '';
+            for (let i = 0; i < stepsList.length; i++) {
+                let pointClass = '';
+                if (i < step) pointClass = 'completed';
+                else if (i === step) pointClass = 'active';
+                html += `<div class="tracker-point ${pointClass}"><div class="point-icon"><i class="${stepsList[i].icon}"></i></div><div class="point-label">${stepsList[i].label}</div></div>`;
+                if (i < stepsList.length - 1) { let connectorClass = (i < step) ? 'fill' : ''; html += `<div class="connector-line ${connectorClass}"></div>`; }
+            }
+            routeDiv.innerHTML = html;
+            const messages = ["📋 Pedido recibido. Estamos preparando tus antojos.", "🍳 ¡Tu pedido está en la cocina! Saliendo pronto.", "🛵 Tu pedido va en camino. Llegará en 15-20 minutos.", "🎉 ¡Pedido entregado! Disfruta tu snack."];
+            document.getElementById('trackerMsg').innerHTML = `<i class="fas fa-clock"></i> ${messages[step]}`;
+            document.getElementById('trackerIdDisplay').innerHTML = `<i class="fas fa-barcode"></i> ${currentOrderId}`;
+        }
+
+        function startTracker(orderId) {
+            if (trackingInterval) clearInterval(trackingInterval);
+            currentOrderId = orderId;
+            currentStep = 0;
+            buildTrackerUI(0);
+            document.getElementById('trackerSection').style.display = 'block';
+            trackingInterval = setInterval(() => {
+                if (currentStep < 3) { currentStep++; buildTrackerUI(currentStep); if (currentStep === 3) { clearInterval(trackingInterval); trackingInterval = null; document.getElementById('resetTrackerBtn').style.display = 'inline-block'; } }
+                else { clearInterval(trackingInterval); trackingInterval = null; }
+            }, 7000);
+        }
+
+        async function sendOrderWithTracker(paymentMethod, isPaidCard = false) {
+            if (cart.length === 0) { alert("❌ Agrega productos al carrito"); return false; }
+            const orderId = "PUNTO-" + Math.floor(Math.random() * 9000 + 1000) + "-" + new Date().getTime().toString().slice(-4);
+            let message = "🍽️ *NUEVO PEDIDO EL PUNTO SNACK* 🍽️%0A";
+            message += `🔑 *ID de seguimiento:* ${orderId}%0A`;
+            cart.forEach(item => { message += `• ${item.product.fullLabel} x${item.quantity} = $${item.product.price * item.quantity}%0A`; });
+            const total = cart.reduce((acc, i) => acc + (i.product.price * i.quantity), 0);
+            message += `%0A💰 *Total: $${total}*%0A💳 Pago: ${paymentMethod}%0A🚚 Delivery 6pm-11pm | Tel: 3881060509%0A📍 Dirección: %0A📞 Cliente: %0A🔗 Puedes rastrear tu pedido con el ID: ${orderId}`;
+            window.open(`https://wa.me/523881060509?text=${message}`, '_blank');
+            startTracker(orderId);
+            if (confirm("¿Vaciar carrito después de enviar?")) { cart = []; renderCart(); saveCart(); }
+            return true;
+        }
+
+        const modal = document.getElementById('paymentModal'), closeModal = document.getElementById('closeModalBtn');
+        const cardForm = document.getElementById('cardPaymentForm'), modalTotalSpan = document.getElementById('modalTotal');
+        function openPaymentModal() { if (cart.length === 0) { alert("❌ Agrega productos"); return false; } modalTotalSpan.innerText = cart.reduce((a,b)=>a+(b.product.price*b.quantity),0); modal.style.display = 'flex'; return true; }
+        closeModal.onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+        cardForm.addEventListener('submit', (e) => { e.preventDefault(); const cardNum = document.getElementById('cardNumber').value.replace(/\s/g, ''); const expiry = document.getElementById('expiry').value; const cvv = document.getElementById('cvv').value; const cardName = document.getElementById('cardName').value.trim(); if (cardNum.length < 13) { alert("Número inválido"); return; } if (!/^\d{2}\/\d{2}$/.test(expiry)) { alert("Fecha inválida (MM/AA)"); return; } if (cvv.length < 3) { alert("CVV inválido"); return; } if (cardName === "") { alert("Nombre del titular"); return; } const btn = cardForm.querySelector('.btn-pay'); btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Procesando...'; btn.disabled = true; setTimeout(() => { alert("✅ Pago aprobado por $"+modalTotalSpan.innerText+" MXN"); modal.style.display = 'none'; btn.innerHTML = `<i class="fas fa-credit-card"></i> Pagar $${modalTotalSpan.innerText}`; btn.disabled = false; sendOrderWithTracker("Tarjeta (Online - Pagado)", true); }, 1500); });
+
+        document.getElementById('sendOrderBtn').addEventListener('click', () => {
+            const selectedMethod = document.querySelector('input[name="payMethod"]:checked').value;
+            if (selectedMethod === "Tarjeta (Online)") openPaymentModal();
+            else sendOrderWithTracker("Pagar al entregar", false);
+        });
+        document.getElementById('resetTrackerBtn')?.addEventListener('click', () => { if (currentOrderId) buildTrackerUI(currentStep); });
+
+        loadCart(); renderMenu();
+        document.getElementById('cardNumber')?.addEventListener('input', function(e) { let v = e.target.value.replace(/\D/g, '').substring(0,16); let f = v.match(/.{1,4}/g)?.join(' ') || v; e.target.value = f; });
+        document.getElementById('expiry')?.addEventListener('input', function(e) { let v = e.target.value.replace(/\D/g, '').substring(0,4); if(v.length>=3) e.target.value = v.substring(0,2)+'/'+v.substring(2); else e.target.value = v; });
+        document.getElementById('cvv')?.addEventListener('input', function(e) { e.target.value = e.target.value.replace(/\D/g, '').substring(0,4); });
+    </script>
+</body>
+</html>
